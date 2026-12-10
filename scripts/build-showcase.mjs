@@ -58,23 +58,30 @@ function select(issues) {
     });
 }
 
-function link(href, text, cls = '') {
-  return href ? `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : '';
+function link(href, text, cls = '', icon = '') {
+  return href ? `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icon}${esc(text)}</a>` : '';
 }
+
+const ICONS = {
+  code: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>',
+  demo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4"/></svg>',
+  video: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',
+  slides: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v9h-13zM8 11.5v3M5 14.5h6"/></svg>',
+};
 
 function card(s) {
   const members = s.members
     .map((m) =>
       m.handle
-        ? `<a class="member" href="https://github.com/${esc(m.handle)}" target="_blank" rel="noopener noreferrer" title="@${esc(m.handle)}"><img src="https://github.com/${esc(m.handle)}.png?size=48" alt="" width="24" height="24" loading="lazy">@${esc(m.handle)}</a>`
-        : `<span class="member">${esc(m.name)}</span>`,
+        ? `<a class="member" href="https://github.com/${esc(m.handle)}" target="_blank" rel="noopener noreferrer" title="@${esc(m.handle)}"><img src="https://github.com/${esc(m.handle)}.png?size=48" alt="" width="22" height="22" loading="lazy">@${esc(m.handle)}</a>`
+        : `<span class="member"><i aria-hidden="true">${esc([...m.name.trim()][0] || '?')}</i>${esc(m.name)}</span>`,
     )
     .join('');
   const links = [
-    link(s.links.repo, 'Code ↗'),
-    link(s.links.demo, 'Live demo ↗'),
-    link(s.links.video, 'Video ↗'),
-    link(s.links.slides, 'Slides ↗'),
+    link(s.links.repo, 'Code', 'link', ICONS.code),
+    link(s.links.demo, 'Live demo', 'link', ICONS.demo),
+    link(s.links.video, 'Video', 'link', ICONS.video),
+    link(s.links.slides, 'Slides', 'link', ICONS.slides),
   ].join('');
   const more = [
     s.description && `<h4>What we built</h4><p>${esc(s.description)}</p>`,
@@ -82,84 +89,151 @@ function card(s) {
   ]
     .filter(Boolean)
     .join('');
+  const cid = s.challenge?.id || '';
 
   return `
-  <article class="card${s.award ? ` award-${s.award}` : ''}" data-challenge="${esc(s.challenge?.id || '')}">
+  <article class="card${s.award ? ` award award-${s.award}` : ''}" data-challenge="${esc(cid)}">
     <header class="card-top">
-      <span class="chip">${s.challenge ? `${esc(s.challenge.id)} · ${esc(s.challenge.name)}` : 'Open'}</span>
-      ${s.award ? `<span class="badge">${AWARD_TEXT[s.award]}</span>` : `<a class="num" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">#${s.number}</a>`}
+      <span class="chip chip-${esc(cid || 'open')}"><b>${esc(cid || '··')}</b>${s.challenge ? esc(s.challenge.name) : 'Open'}</span>
+      ${s.award ? `<span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l2 4.2 4.5.6-3.3 3.1.8 4.5L8 11.7l-4 2.2.8-4.5L1.5 6.3 6 5.7z"/></svg>${AWARD_TEXT[s.award]}</span>` : ''}
+      <a class="num" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="Submission #${s.number} on GitHub">#${String(s.number).padStart(2, '0')}</a>
     </header>
     <h3>${esc(s.project)}</h3>
-    <p class="team">by ${esc(s.team)}</p>
+    <p class="team">by <strong>${esc(s.team)}</strong></p>
     ${s.pitch ? `<p class="pitch">${esc(s.pitch)}</p>` : ''}
     ${members ? `<div class="members">${members}</div>` : ''}
-    ${links ? `<nav class="links">${links}</nav>` : ''}
-    ${more ? `<details><summary>Read more</summary>${more}</details>` : ''}
+    ${more ? `<details><summary>Read more</summary><div class="more">${more}</div></details>` : ''}
+    ${links ? `<nav class="links" aria-label="${esc(s.project)} links">${links}</nav>` : ''}
   </article>`;
 }
 
 function page(subs) {
   const submitUrl = `https://github.com/${REPO}/issues/new?template=submission.yml`;
+  const repoUrl = `https://github.com/${REPO}`;
+  const guideUrl = 'https://hubertkozlowski.com/hoplitehackathon';
   const counts = Object.fromEntries(Object.keys(CHALLENGES).map((id) => [id, subs.filter((s) => s.challenge?.id === id).length]));
+  const builders = new Set(subs.flatMap((s) => s.members.map((m) => (m.handle || m.name).toLowerCase()))).size;
   const deadlineText = DEADLINE
     ? new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(DEADLINE)
     : null;
+  const ext = 'target="_blank" rel="noopener noreferrer"';
   const tabs = [
-    `<button class="tab" aria-pressed="true" data-filter="">All <span>${subs.length}</span></button>`,
+    `<button class="tab" aria-pressed="true" data-filter=""><span class="tab-id">All</span><span class="tab-name">Every project</span><span class="tab-count">${subs.length}</span></button>`,
     ...Object.values(CHALLENGES).map(
-      (c) => `<button class="tab" aria-pressed="false" data-filter="${c.id}">${c.id} ${esc(c.name)} <span>${counts[c.id]}</span></button>`,
+      (c) =>
+        `<button class="tab" aria-pressed="false" data-filter="${c.id}"><span class="tab-id">${c.id}</span><span class="tab-name">${esc(c.name)}</span><span class="tab-count">${counts[c.id]}</span></button>`,
     ),
   ].join('');
+  const placeholders = Array.from({ length: 3 }, (_, i) => `<div class="ghost" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></div>`).join('');
+  const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#121212"/><rect x="7" y="7" width="18" height="18" fill="#ff3616"/></svg>')}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Showcase — Hoplite @ UL Builder Day</title>
-<meta name="description" content="Projects built at Hoplite @ UL Builder Day.">
+<title>Showcase · Hoplite @ UL Builder Day</title>
+<meta name="description" content="Every project built at Hoplite @ UL Builder Day, ${esc(EVENT_DATE)}.">
+<meta property="og:title" content="Showcase · Hoplite @ UL Builder Day">
+<meta property="og:description" content="${subs.length} project${subs.length === 1 ? '' : 's'} built in a day across three challenges.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="${favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bar">
-  <span>UL Builder Day</span>
-  <span><strong>Hoplite</strong>&nbsp;&nbsp;Showcase</span>
-</div>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="nav">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><strong>Hoplite</strong><span class="sep">@</span>UL Builder Day</a>
+  <nav aria-label="Site">
+    <a href="#projects">Projects</a>
+    <a class="hide-closed" href="#how">How to submit</a>
+    <a href="${guideUrl}" ${ext}>Participant guide</a>
+    <a class="nav-cta button small hide-closed" href="${esc(submitUrl)}" ${ext}>Submit</a>
+  </nav>
+  <span class="live-pill" aria-hidden="true"><i></i>Live</span>
+</header>
 
-<main>
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Hoplite @ UL Builder Day · ${esc(EVENT_DATE)}</p>
-      <h1>Showcase.<br><span>What got built.</span></h1>
-      <p class="lede">Every project submitted on the day, in submission order. Pick a challenge to filter.</p>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>${esc(EVENT_DATE)} · University of Limerick</p>
+      <h1>What got built at <em>Builder&nbsp;Day</em>.</h1>
+      <p class="lede">One day, three challenges, and teams shipping with Hoplite and AI agents. Every submitted project lands here within a minute.</p>
       <div class="cta" id="cta" ${DEADLINE ? `data-deadline="${DEADLINE.toISOString()}"` : ''}>
-        <a class="button" href="${esc(submitUrl)}" target="_blank" rel="noopener noreferrer">Submit your project →</a>
-        <span class="muted" id="deadline">${deadlineText ? `Deadline ${esc(deadlineText)}` : 'One submission per team'}</span>
+        <a class="button" href="${esc(submitUrl)}" ${ext}>Submit your project <span aria-hidden="true">→</span></a>
+        <a class="button ghost-btn" href="#projects">Browse projects</a>
       </div>
     </div>
-    <aside class="stat">
-      <p class="eyebrow light">Submissions</p>
-      <p class="big" id="count">${subs.length}</p>
-      <p class="small">${Object.values(CHALLENGES).map((c) => `${c.id}: ${counts[c.id]}`).join(' · ')}</p>
+    <aside class="panel" aria-label="Submission status">
+      <p class="panel-label" id="deadline">${deadlineText ? `Submissions close ${esc(deadlineText)}` : 'One submission per team'}</p>
+      ${
+        DEADLINE
+          ? `<div class="clock" id="clock" aria-hidden="true">
+        <div><b data-unit="d">--</b><span>days</span></div>
+        <div><b data-unit="h">--</b><span>hrs</span></div>
+        <div><b data-unit="m">--</b><span>min</span></div>
+        <div><b data-unit="s">--</b><span>sec</span></div>
+      </div>`
+          : ''
+      }
+      <dl class="stats">
+        <div><dt>Projects</dt><dd id="count">${subs.length}</dd></div>
+        <div><dt>Builders</dt><dd>${builders}</dd></div>
+        <div><dt>Challenges</dt><dd>${Object.keys(CHALLENGES).length}</dd></div>
+      </dl>
     </aside>
-  </section>
+  </div>
+</section>
 
+<main id="projects">
+  <div class="section-head">
+    <div>
+      <p class="kicker">The projects</p>
+      <h2>Pick a challenge</h2>
+    </div>
+    <p class="muted">${SHOW_AWARDS && subs.some((s) => s.award) ? 'Award winners first, then in submission order.' : 'In submission order, which is also demo order.'}</p>
+  </div>
   <div class="tabs" role="toolbar" aria-label="Filter by challenge">${tabs}</div>
 
   ${
     subs.length
       ? `<section class="grid" id="grid">${subs.map(card).join('')}</section>`
-      : `<section class="empty"><h2>Nothing submitted yet.</h2><p>Be the first team on the board.</p><a class="button" href="${esc(submitUrl)}" target="_blank" rel="noopener noreferrer">Submit your project →</a></section>`
+      : `<section class="empty"><div class="ghosts">${placeholders}</div><div class="empty-copy"><h3>Nothing submitted yet.</h3><p>Be the first team on the board.</p><a class="button hide-closed" href="${esc(submitUrl)}" ${ext}>Submit your project →</a></div></section>`
   }
-  <p class="empty filtered" id="none" hidden>No submissions for this challenge yet.</p>
+  <p class="empty-filtered" id="none" hidden>No submissions for this challenge yet.</p>
 </main>
 
+<section class="how hide-closed" id="how">
+  <div class="how-inner">
+    <div class="section-head">
+      <div>
+        <p class="kicker">How to submit</p>
+        <h2>Two minutes, one form</h2>
+      </div>
+      <a class="button" href="${esc(submitUrl)}" ${ext}>Open the form →</a>
+    </div>
+    <ol class="steps">
+      <li><b>01</b><h3>One person per team</h3><p>Opens the GitHub form and fills it in: team, project, challenge, members' GitHub handles and links.</p></li>
+      <li><b>02</b><h3>Submit early, keep editing</h3><p>Edit the issue any time before the deadline. A bot checks your links and replies with a summary.</p></li>
+      <li><b>03</b><h3>Show up here</h3><p>Your project appears on this page within about a minute. Demos run in submission order.</p></li>
+    </ol>
+  </div>
+</section>
+
 <footer>
-  <span>Powered with Hoplite · Built by UL students</span>
-  <span><a href="https://hubertkozlowski.com/hoplitehackathon">Participant guide</a> · <a href="https://github.com/${esc(REPO)}">Submissions repo</a> · Updated ${esc(new Date().toISOString().slice(0, 16).replace('T', ' '))} UTC</span>
+  <div class="foot-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><strong>Hoplite</strong><span class="sep">@</span>UL Builder Day</a>
+    <nav aria-label="Footer">
+      <a href="${guideUrl}" ${ext}>Participant guide</a>
+      <a href="${esc(repoUrl)}" ${ext}>Submissions repo</a>
+      <a href="submissions.json">submissions.json</a>
+    </nav>
+    <p>Powered with Hoplite · Built by UL students · Updated ${esc(new Date().toISOString().slice(0, 16).replace('T', ' '))} UTC</p>
+  </div>
 </footer>
 
 <script src="app.js" defer></script>
