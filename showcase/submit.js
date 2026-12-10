@@ -11,7 +11,8 @@
   if (!form) return;
   const status = document.getElementById('status');
   const KEY = 'builder-day-submission-draft';
-  const TEXT = ['team', 'project', 'pitch', 'description', 'members', 'repo', 'demo', 'video', 'slides', 'hoplite'];
+  const TEXT = ['team', 'project', 'pitch', 'description', 'members', 'repo', 'demo', 'video', 'slides', 'screenshot', 'hoplite'];
+  const LINKS = ['repo', 'demo', 'video', 'slides', 'screenshot'];
   const PARAM = { repo: 'repo_url' }; // form name -> issue form field id
   const MAX_URL = 5600;
 
@@ -52,6 +53,37 @@
     for (const el of form.querySelectorAll('.error')) el.hidden = true;
     for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
     status.textContent = '';
+    updatePreview();
+  });
+
+  // Show the screenshot link as it will look, so a link to a web page rather
+  // than to the image itself gets noticed here and not after the deadline.
+  const preview = document.getElementById('thumb-preview');
+  const previewImg = preview.querySelector('img');
+  const previewNote = document.getElementById('thumb-preview-note');
+  let previewTimer;
+  function updatePreview() {
+    const url = safeUrl(form.elements.screenshot.value);
+    if (!url || !url.startsWith('https:')) {
+      preview.hidden = true;
+      previewImg.removeAttribute('src');
+      return;
+    }
+    previewImg.onload = () => {
+      preview.hidden = false;
+      preview.classList.remove('broken');
+      previewNote.textContent = 'This is roughly how it will look on your card.';
+    };
+    previewImg.onerror = () => {
+      preview.hidden = false;
+      preview.classList.add('broken');
+      previewNote.textContent = "This link doesn't load as an image. Use the link to the image file itself (right-click the image, then Copy image address), or drag the file in on GitHub instead.";
+    };
+    previewImg.src = url;
+  }
+  form.elements.screenshot.addEventListener('input', () => {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 400);
   });
 
   // Same rules as scripts/lib/parse.mjs, so the bot doesn't complain later.
@@ -77,6 +109,7 @@
     if (v.members.trim() && !v.members.split(/[\n,]+/).some(isHandle)) errors.members = 'Add at least one GitHub handle, like @octocat. We send credits to these.';
     if (v.repo.trim() && !safeUrl(v.repo)) errors.repo = "That doesn't look like a link.";
     for (const k of ['demo', 'video', 'slides']) if (v[k].trim() && !safeUrl(v[k])) errors[k] = "That doesn't look like a link.";
+    if (v.screenshot.trim() && !safeUrl(v.screenshot)?.startsWith('https:')) errors.screenshot = 'Use an https:// link to the image itself, or leave this empty.';
     return errors;
   }
 
@@ -98,6 +131,8 @@
     }
   }
 
+  updatePreview();
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = values();
@@ -113,7 +148,7 @@
     url.searchParams.set('title', `[Submission] ${v.project.trim()}`);
     for (const k of TEXT) {
       let val = v[k].trim();
-      if (['repo', 'demo', 'video', 'slides'].includes(k) && val) val = safeUrl(val);
+      if (LINKS.includes(k) && val) val = safeUrl(val);
       if (val) url.searchParams.set(PARAM[k] || k, val);
     }
     if (url.href.length > MAX_URL) {
