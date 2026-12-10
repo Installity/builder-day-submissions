@@ -323,6 +323,10 @@ footer p { margin: 0; width: 100%; padding-top: 16px; border-top: 1px solid var(
 .steps-side ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.5; font-size: 15px; display: grid; gap: 4px; }
 .steps-side ul strong { color: var(--ink); }
 .steps-side ul li { border: 0; padding: 0; }
+.thumb-preview { display: grid; gap: 8px; max-width: 420px; }
+.thumb-preview img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; background: var(--mist); border: 1px solid var(--line); }
+.thumb-preview.broken img { display: none; }
+.thumb-preview.broken .hint { color: #c4260c; font-weight: 600; }
 .closed-note { border-top: 3px solid var(--orange); padding-top: 20px; }
 .closed-note h2 { margin-bottom: 8px; }
 .closed-note p { color: var(--muted); margin: 0; }

@@ -407,6 +407,11 @@ function submitPage() {
           ${field('slides', 'Slides', { type: 'url', placeholder: 'https://...' })}
         </fieldset>
         <fieldset>
+          <legend>Thumbnail</legend>
+          ${field('screenshot', 'Screenshot link', { type: 'url', hint: "The picture on your showcase card. Paste a link to an image (PNG, JPG, GIF or WebP, under 5 MB). Only have a file? Leave this empty and drag it into the Screenshot box on GitHub on the next step. With no screenshot, we use your repo's GitHub preview.", placeholder: 'https://i.imgur.com/your-screenshot.png' })}
+          <div class="thumb-preview" id="thumb-preview" hidden><img alt="Preview of your thumbnail"><p class="hint" id="thumb-preview-note"></p></div>
+        </fieldset>
+        <fieldset>
           <legend>Hoplite</legend>
           ${field('hoplite', 'How you used Hoplite and AI tools', { required: true, type: 'textarea', hint: "Which agents or tools did you run, what did you delegate to them, and what worked or didn't?", rows: 5, max: 1500 })}
         </fieldset>
@@ -422,7 +427,7 @@ function submitPage() {
       <ol class="steps steps-side">
         <li><b>01</b><h3>Fill this in</h3><p>Your answers are kept in this browser, so you can come back to it.</p></li>
         <li><b>02</b><h3>Confirm on GitHub</h3><p>GitHub opens with everything filled in. You'll need to be signed in. Then:</p>
-          <ul><li>Pick your <strong>Challenge</strong> from the dropdown. GitHub can't fill that one in for you.</li><li>Drag a screenshot into the <strong>Screenshot</strong> box. It becomes your thumbnail.</li><li>Tick the two confirmation boxes.</li><li>Press <strong>Create</strong>.</li></ul></li>
+          <ul><li>Pick your <strong>Challenge</strong> from the dropdown. GitHub can't fill that one in for you.</li><li>No screenshot link? Drag an image file into the <strong>Screenshot</strong> box. It becomes your thumbnail.</li><li>Tick the two confirmation boxes.</li><li>Press <strong>Create</strong>.</li></ul></li>
         <li><b>03</b><h3>Check your page</h3><p>A bot replies on GitHub with a summary, and your project shows up on the showcase within about a minute.</p></li>
       </ol>
       <p class="aside-note">To change something later, open your project's page here and choose <strong>View or edit on GitHub</strong>. You can also use the <a href="${esc(SUBMIT_FORM)}" ${EXT}>GitHub form directly</a>.</p>

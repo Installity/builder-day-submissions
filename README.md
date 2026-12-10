@@ -23,7 +23,7 @@ Or fill in the form on the showcase site (link in the repo sidebar). It opens th
 | A link to your repository (public, or shared with the judges) | required |
 | How you used Hoplite and AI tools | required |
 | Live demo URL, a 60–90 second demo video, slides | optional |
-| A screenshot (drag it into the form). It becomes your thumbnail on the showcase | optional |
+| A screenshot (paste an image link on the showcase form, or drag the file into the GitHub form). It becomes your thumbnail | optional |
 
 **Before you submit**
 
