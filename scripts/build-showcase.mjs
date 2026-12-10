@@ -125,7 +125,6 @@ function page(subs) {
     ),
   ].join('');
   const placeholders = Array.from({ length: 3 }, (_, i) => `<div class="ghost" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></div>`).join('');
-  const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#121212"/><rect x="7" y="7" width="18" height="18" fill="#ff3616"/></svg>')}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -138,7 +137,7 @@ function page(subs) {
 <meta property="og:description" content="${subs.length} project${subs.length === 1 ? '' : 's'} built in a day across three challenges.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#121212">
-<link rel="icon" href="${favicon}">
+<link rel="icon" type="image/svg+xml" href="hoplite-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,7 +146,7 @@ function page(subs) {
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 <header class="nav">
-  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><strong>Hoplite</strong><span class="sep">@</span>UL Builder Day</a>
+  <a class="brand" href="./"><img src="hoplite-lockup-white.svg" alt="Hoplite" width="115" height="22"><span class="sep" aria-hidden="true"></span>UL Builder Day</a>
   <nav aria-label="Site">
     <a href="#projects">Projects</a>
     <a class="hide-closed" href="#how">How to submit</a>
@@ -226,7 +225,7 @@ function page(subs) {
 
 <footer>
   <div class="foot-inner">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><strong>Hoplite</strong><span class="sep">@</span>UL Builder Day</a>
+    <a class="brand" href="./"><img src="hoplite-lockup-white.svg" alt="Hoplite" width="115" height="22"><span class="sep" aria-hidden="true"></span>UL Builder Day</a>
     <nav aria-label="Footer">
       <a href="${guideUrl}" ${ext}>Participant guide</a>
       <a href="${esc(repoUrl)}" ${ext}>Submissions repo</a>
@@ -254,6 +253,6 @@ await writeFile(
     2,
   ),
 );
-for (const f of ['style.css', 'app.js']) await copyFile(join(ROOT, 'showcase', f), join(OUT, f));
+for (const f of ['style.css', 'app.js', 'hoplite-lockup-white.svg', 'hoplite-icon.svg']) await copyFile(join(ROOT, 'showcase', f), join(OUT, f));
 await writeFile(join(OUT, '.nojekyll'), '');
 console.log(`Built showcase with ${subs.length} of ${issues.length} issues → ${OUT}`);
