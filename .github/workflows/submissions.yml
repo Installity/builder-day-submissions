@@ -1,0 +1,71 @@
+name: Submissions
+
+# Issue content is untrusted input. It reaches the scripts only through the
+# event payload file and the API, never through ${{ }} inside `run:`.
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed, deleted, labeled, unlabeled]
+  workflow_dispatch: # Run by hand to rebuild the showcase, e.g. after changing SHOW_AWARDS.
+
+permissions: {}
+
+env:
+  SUBMISSION_DEADLINE: ${{ vars.SUBMISSION_DEADLINE }}
+  SHOW_AWARDS: ${{ vars.SHOW_AWARDS }}
+  EVENT_DATE: ${{ vars.EVENT_DATE }}
+
+jobs:
+  intake:
+    if: github.event_name == 'issues' && contains(fromJSON('["opened","edited","reopened"]'), github.event.action)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    concurrency:
+      group: intake-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/intake.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  showcase:
+    needs: intake
+    # Run even when intake was skipped (label changes, closes) or failed.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: read
+      pages: write
+      id-token: write
+    # Only one deploy at a time. A newer pending run replaces an older pending
+    # one, and every build reads the latest issues, so the newest state wins.
+    concurrency:
+      group: showcase
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/build-showcase.mjs --out showcase/dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: showcase/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

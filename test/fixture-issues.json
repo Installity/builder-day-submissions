@@ -1,0 +1,128 @@
+[
+  {
+    "number": 1,
+    "title": "[Submission] Tripwire",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/1",
+    "state": "open",
+    "user": {
+      "login": "octocat",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T17:13:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      },
+      {
+        "name": "challenge-01"
+      },
+      {
+        "name": "winner"
+      }
+    ],
+    "body": "### Team name\n\nNull Pointers\n\n### Project name\n\nTripwire\n\n### Challenge\n\n01 — Free-tier abuse\n\n### Team members\n\n@octocat\n@hubot\nhttps://github.com/defunkt\n\n### One-line pitch\n\nCatches free-tier farming before the second sign-up.\n\n### What you built\n\nFingerprints sign-ups across device, payment and behavioural signals, then scores each new account against known abuse clusters.\n\nRuns as a webhook in front of the sign-up flow and adds under 40 ms.\n\n### Repository\n\nhttps://github.com/null-pointers/tripwire\n\n### Live demo\n\ntripwire-demo.vercel.app\n\n### Demo video\n\nhttps://www.loom.com/share/abc123\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nRan four agents in parallel: one on the scoring model, one on the webhook, one writing tests, and one on the dashboard. We reviewed their PRs instead of typing code.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 2,
+    "title": "[Submission] Glassbox",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/2",
+    "state": "open",
+    "user": {
+      "login": "mojombo",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T17:26:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nSpan & Trace\n\n### Project name\n\nGlassbox\n\n### Challenge\n\n02 — Agent observability\n\n### Team members\n\n@mojombo\n@pjhyett\n\n### One-line pitch\n\nA flight recorder for agents: every tool call, token and decision on one timeline.\n\n### What you built\n\nOpenTelemetry-based tracer for multi-agent runs with a replay UI.\n\n### Repository\n\nhttps://github.com/span-trace/glassbox\n\n### Live demo\n\n_No response_\n\n### Demo video\n\n_No response_\n\n### Slides\n\nhttps://docs.google.com/presentation/d/xyz\n\n### How you used Hoplite and AI tools\n\nUsed Hoplite to run the instrumented agents we were observing, which was a little meta.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 3,
+    "title": "[Submission] <script>alert(\"xss\")</script>Fuzzy Wuzzy",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/3",
+    "state": "open",
+    "user": {
+      "login": "wycats",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T18:39:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nRed Shirts\n\n### Project name\n\n<script>alert(\"xss\")</script>Fuzzy Wuzzy\n\n### Challenge\n\n03 — Autonomous red teaming\n\n### Team members\n\n@wycats\nAoife Ní Bhriain (no GitHub)\n\n### One-line pitch\n\nAutonomous red team that writes its own jailbreaks <img src=x onerror=alert(1)>\n\n### What you built\n\nAn attacker agent proposes exploits, and a judge agent scores them against the target.\n\n### Repository\n\njavascript:alert(1)\n\n### Live demo\n\nnot a url\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nAttacker, judge and target each ran in their own sandbox.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 4,
+    "title": "[Submission] Glassbox v2",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/4",
+    "state": "open",
+    "user": {
+      "login": "mojombo",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T18:52:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nspan and trace\n\n### Project name\n\nGlassbox v2\n\n### Challenge\n\n02 — Agent observability\n\n### Team members\n\n@mojombo\n\n### One-line pitch\n\nAccidental resubmission.\n\n### What you built\n\nSame team, second issue.\n\n### Repository\n\nhttps://github.com/span-trace/glassbox\n\n### Live demo\n\n_No response_\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nSame as before.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 5,
+    "title": "[Submission] Withdrawn idea",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/5",
+    "state": "closed",
+    "user": {
+      "login": "ghost",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T18:05:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nGhosts\n\n### Project name\n\nWithdrawn idea\n\n### Challenge\n\n01 — Free-tier abuse\n\n### Team members\n\n@ghost\n\n### One-line pitch\n\nClosed, so it must not appear.\n\n### What you built\n\nx\n\n### Repository\n\nhttps://github.com/ghost/x\n\n### Live demo\n\n_No response_\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nx\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 6,
+    "title": "[Submission] Private Thing",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/6",
+    "state": "open",
+    "user": {
+      "login": "shy",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T19:18:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nShy Team\n\n### Project name\n\nPrivate Thing\n\n### Challenge\n\n02 — Agent observability\n\n### Team members\n\n@shy\n\n### One-line pitch\n\nDid not consent.\n\n### What you built\n\nx\n\n### Repository\n\nhttps://github.com/shy/x\n\n### Live demo\n\n_No response_\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nx\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [ ] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  },
+  {
+    "number": 99,
+    "title": "Wifi password?",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/99",
+    "state": "open",
+    "user": {
+      "login": "someone"
+    },
+    "labels": [],
+    "body": "What is the wifi password",
+    "created_at": "2027-01-13T17:00:00Z"
+  }
+]

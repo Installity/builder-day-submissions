@@ -1,0 +1,21 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 4,
+    "title": "[Submission] Glassbox v2",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/4",
+    "state": "open",
+    "user": {
+      "login": "mojombo",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T18:52:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      }
+    ],
+    "body": "### Team name\n\nspan and trace\n\n### Project name\n\nGlassbox v2\n\n### Challenge\n\n02 — Agent observability\n\n### Team members\n\n@mojombo\n\n### One-line pitch\n\nAccidental resubmission.\n\n### What you built\n\nSame team, second issue.\n\n### Repository\n\nhttps://github.com/span-trace/glassbox\n\n### Live demo\n\n_No response_\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nSame as before.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  }
+}

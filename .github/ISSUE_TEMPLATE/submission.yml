@@ -1,0 +1,119 @@
+# Project submission form for Hoplite @ UL Builder Day.
+# The section labels below are parsed by scripts/build-showcase.mjs and
+# .github/workflows/submission-intake.yml. If you rename one, update
+# FIELDS in scripts/lib/parse.mjs too.
+name: Submit your project
+description: One submission per team. You can edit it until the deadline.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **One submission per team.** Only one person needs to fill this in. You can edit the issue (`···` → *Edit*) until the deadline. After that, edits are flagged to the judges.
+
+        This repo is **public**. Use GitHub handles, not emails or phone numbers.
+
+  - type: input
+    id: team
+    attributes:
+      label: Team name
+      placeholder: e.g. Null Pointers
+    validations:
+      required: true
+
+  - type: input
+    id: project
+    attributes:
+      label: Project name
+      placeholder: e.g. Tripwire
+    validations:
+      required: true
+
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Challenge
+      description: Which challenge did you build for?
+      options:
+        - 01 — Free-tier abuse
+        - 02 — Agent observability
+        - 03 — Autonomous red teaming
+    validations:
+      required: true
+
+  - type: textarea
+    id: members
+    attributes:
+      label: Team members
+      description: GitHub handles, one per line. We use these to send Hoplite credits and prizes.
+      placeholder: |
+        @octocat
+        @hubot
+    validations:
+      required: true
+
+  - type: input
+    id: pitch
+    attributes:
+      label: One-line pitch
+      description: The single sentence that goes on the showcase card.
+      placeholder: Catches free-tier farming before the second sign-up.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What you built
+      description: 3–5 sentences. What does it do, how does it work, and what would you do next?
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Link to your code. It must be public, or shared with the judges.
+      placeholder: https://github.com/your-team/your-project
+    validations:
+      required: true
+
+  - type: input
+    id: demo
+    attributes:
+      label: Live demo
+      description: Optional. A URL the judges can open.
+      placeholder: https://...
+
+  - type: input
+    id: video
+    attributes:
+      label: Demo video
+      description: Optional but recommended. A 60–90 second Loom or YouTube walkthrough, in case the live demo breaks.
+      placeholder: https://www.loom.com/share/...
+
+  - type: input
+    id: slides
+    attributes:
+      label: Slides
+      description: Optional.
+      placeholder: https://...
+
+  - type: textarea
+    id: hoplite
+    attributes:
+      label: How you used Hoplite and AI tools
+      description: Which agents or tools did you run, what did you delegate to them, and what worked or didn't?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmations
+      options:
+        - label: Our repository is public, or shared with the judges.
+          required: true
+        - label: This project can be shown on the public showcase page and shared by the organisers and Hoplite.
+          required: true

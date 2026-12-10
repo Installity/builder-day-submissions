@@ -1,0 +1,29 @@
+{
+  "action": "edited",
+  "changes": {
+    "body": {
+      "from": ""
+    }
+  },
+  "issue": {
+    "number": 3,
+    "title": "[Submission] <script>alert(\"xss\")</script>Fuzzy Wuzzy",
+    "html_url": "https://github.com/ul-builder-day/submissions/issues/3",
+    "state": "open",
+    "user": {
+      "login": "wycats",
+      "type": "User"
+    },
+    "created_at": "2027-01-13T18:39:00Z",
+    "updated_at": "2027-01-13T19:20:00Z",
+    "labels": [
+      {
+        "name": "submission"
+      },
+      {
+        "name": "challenge-02"
+      }
+    ],
+    "body": "### Team name\n\nRed Shirts\n\n### Project name\n\n<script>alert(\"xss\")</script>Fuzzy Wuzzy\n\n### Challenge\n\n03 — Autonomous red teaming\n\n### Team members\n\n@wycats\nAoife Ní Bhriain (no GitHub)\n\n### One-line pitch\n\nAutonomous red team that writes its own jailbreaks <img src=x onerror=alert(1)>\n\n### What you built\n\nAn attacker agent proposes exploits, and a judge agent scores them against the target.\n\n### Repository\n\njavascript:alert(1)\n\n### Live demo\n\nnot a url\n\n### Demo video\n\n_No response_\n\n### Slides\n\n_No response_\n\n### How you used Hoplite and AI tools\n\nAttacker, judge and target each ran in their own sandbox.\n\n### Confirmations\n\n- [X] Our repository is public, or shared with the judges.\n- [X] This project can be shown on the public showcase page and shared by the organisers and Hoplite."
+  }
+}
