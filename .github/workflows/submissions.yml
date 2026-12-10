@@ -61,6 +61,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Optional: resizes thumbnails. If the install fails, the build still runs and copies images as they are.
+      - run: npm install --no-save --no-package-lock sharp@0.35.6
+        continue-on-error: true
       - run: node scripts/build-showcase.mjs --out showcase/dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -21,6 +21,7 @@ function body(f) {
     ['Live demo', f.demo],
     ['Demo video', f.video],
     ['Slides', f.slides],
+    ['Screenshot', f.screenshot],
     ['How you used Hoplite and AI tools', f.hoplite],
     ['Confirmations', `- [X] Our repository is public, or shared with the judges.\n- [${f.consent === false ? ' ' : 'X'}] This project can be shown on the public showcase page and shared by the organisers and Hoplite.`],
   ]
@@ -52,6 +53,7 @@ const issues = [
     pitch: 'Catches free-tier farming before the second sign-up.',
     description: 'Fingerprints sign-ups across device, payment and behavioural signals, then scores each new account against known abuse clusters.\n\nRuns as a webhook in front of the sign-up flow and adds under 40 ms.',
     repo: 'https://github.com/null-pointers/tripwire', demo: 'tripwire-demo.vercel.app', video: 'https://www.loom.com/share/abc123',
+    screenshot: '<img width="1512" alt="Tripwire dashboard" src="https://github.com/user-attachments/assets/0f6c1d2e-tripwire" />',
     hoplite: 'Ran four agents in parallel: one on the scoring model, one on the webhook, one writing tests, and one on the dashboard. We reviewed their PRs instead of typing code.',
   }, { labels: [{ name: 'submission' }, { name: 'challenge-01' }, { name: 'winner' }] }),
   issue({
@@ -60,6 +62,7 @@ const issues = [
     pitch: 'A flight recorder for agents: every tool call, token and decision on one timeline.',
     description: 'OpenTelemetry-based tracer for multi-agent runs with a replay UI.',
     repo: 'https://github.com/span-trace/glassbox', slides: 'https://docs.google.com/presentation/d/xyz',
+    screenshot: '![glassbox](https://github.com/user-attachments/assets/9b1e-glassbox)',
     hoplite: 'Used Hoplite to run the instrumented agents we were observing, which was a little meta.',
   }),
   issue({
@@ -68,6 +71,7 @@ const issues = [
     pitch: 'Autonomous red team that writes its own jailbreaks <img src=x onerror=alert(1)>',
     description: 'An attacker agent proposes exploits, and a judge agent scores them against the target.',
     repo: 'javascript:alert(1)', demo: 'not a url', video: '',
+    screenshot: '<svg onload=alert(1)> no image here',
     hoplite: 'Attacker, judge and target each ran in their own sandbox.',
   }),
   issue({

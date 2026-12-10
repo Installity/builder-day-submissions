@@ -13,6 +13,7 @@ export const FIELDS = {
   demo: 'Live demo',
   video: 'Demo video',
   slides: 'Slides',
+  screenshot: 'Screenshot',
   hoplite: 'How you used Hoplite and AI tools',
   consent: 'Confirmations',
 };
@@ -50,6 +51,27 @@ export function safeUrl(raw) {
   } catch {
     return null;
   }
+}
+
+/**
+ * The first image in the Screenshot answer: a Markdown image, an <img> tag
+ * (what GitHub inserts on drag and drop) or a bare link. https only.
+ */
+export function parseImage(text) {
+  const t = String(text ?? '');
+  const raw =
+    t.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/)?.[1] ||
+    t.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1] ||
+    t.match(/https:\/\/\S+/)?.[0] ||
+    '';
+  const url = safeUrl(raw);
+  return url && url.startsWith('https:') ? url : null;
+}
+
+/** "owner/name" if the link points at a GitHub repository, else null. */
+export function githubRepo(url) {
+  const m = String(url ?? '').match(/^https?:\/\/(?:www\.)?github\.com\/([A-Za-z0-9-]{1,39})\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?(?:[/?#].*)?$/i);
+  return m && !['orgs', 'settings', 'apps', 'marketplace', 'sponsors'].includes(m[1].toLowerCase()) ? `${m[1]}/${m[2]}` : null;
 }
 
 const HANDLE = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
@@ -107,6 +129,8 @@ export function parseSubmission(issue) {
     hoplite: (s[FIELDS.hoplite] || '').slice(0, 3000),
     links,
     rawLinks: raw,
+    screenshot: parseImage(s[FIELDS.screenshot]),
+    rawScreenshot: s[FIELDS.screenshot] || '',
     showcaseConsent: /-\s*\[x\]\s*This project can be shown/i.test(consent),
     award: AWARD_LABELS.find((a) => labels.includes(a)) || null,
   };
@@ -120,6 +144,7 @@ export function problems(sub) {
   for (const k of ['demo', 'video', 'slides']) {
     if (sub.rawLinks[k] && !sub.links[k]) out.push(`**${FIELDS[k]}** doesn't look like a valid http(s) link.`);
   }
+  if (sub.rawScreenshot && !sub.screenshot) out.push('**Screenshot** has no image in it. Drag an image file into the box, or leave it empty.');
   if (!sub.members.some((m) => m.handle)) out.push('List at least one GitHub handle under **Team members** so we can send credits.');
   if (!sub.showcaseConsent) out.push('The showcase confirmation box is not ticked, so this project will not appear on the public showcase page.');
   return out;
