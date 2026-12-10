@@ -71,7 +71,8 @@ body:
       required: true
 
   - type: input
-    id: repo
+    # Not "repo": GitHub ignores a ?repo= query parameter, so the site's form couldn't prefill it.
+    id: repo_url
     attributes:
       label: Repository
       description: Link to your code. It must be public, or shared with the judges.
@@ -99,6 +100,13 @@ body:
       label: Slides
       description: Optional.
       placeholder: https://...
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. Drag one image of your project into this box (PNG, JPG, GIF or WebP, under 5 MB). It becomes your thumbnail on the showcase. Without one, we use your repo's GitHub preview card.
+      placeholder: Drop an image here
 
   - type: textarea
     id: hoplite
